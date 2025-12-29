@@ -146,7 +146,7 @@ const Login = () => {
 
               <div className="space-y-5">
                 <div className="group relative">
-                  <div className="absolute -inset-0.5 bg-gradient-to-r from-[#16325C] to-[#F39C12] rounded-xl opacity-0 group-hover:opacity-75 transition duration-500 blur-sm"></div>
+
                   <div className="relative">
                     <Input
                       id="email"
@@ -156,14 +156,14 @@ const Login = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="regd_no@soa.ac.in"
-                      className="bg-slate-900/80 border-slate-700 text-white placeholder:text-slate-500 focus:bg-slate-900 focus:ring-2 focus:ring-[#F39C12]/50 focus:border-transparent transition-all duration-300 h-12"
+                      className="bg-slate-800 border-slate-600 text-white placeholder:text-slate-400 focus:bg-slate-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200 h-12 shadow-sm"
                       labelClassName="text-slate-300"
                     />
                   </div>
                 </div>
 
                 <div className="group relative">
-                  <div className="absolute -inset-0.5 bg-gradient-to-r from-[#16325C] to-[#F39C12] rounded-xl opacity-0 group-hover:opacity-75 transition duration-500 blur-sm"></div>
+
                   <div className="relative">
                     <Input
                       id="password"
@@ -173,7 +173,7 @@ const Login = () => {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="bg-slate-900/80 border-slate-700 text-white placeholder:text-slate-500 focus:bg-slate-900 focus:ring-2 focus:ring-[#F39C12]/50 focus:border-transparent transition-all duration-300 h-12"
+                      className="bg-slate-800 border-slate-600 text-white placeholder:text-slate-400 focus:bg-slate-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200 h-12 shadow-sm"
                       labelClassName="text-slate-300"
                     />
                   </div>
@@ -208,7 +208,7 @@ const Login = () => {
             </form>
 
             <div className="text-center mt-8 text-xs text-slate-500">
-              &copy; 2024 Siksha 'O' Anusandhan. All rights reserved.
+              &copy; 2025 Siksha 'O' Anusandhan. All rights reserved.
             </div>
           </div>
         </div>
