@@ -26,16 +26,17 @@ const NeuralBackground = () => {
                 this.vx = (Math.random() - 0.5) * 0.5;
                 this.vy = (Math.random() - 0.5) * 0.5;
                 this.size = Math.random() * 2 + 1;
+                this.type = Math.random() > 0.85 ? 'book' : 'circle'; // 15% chance to be a book
+                this.icon = ['📖', '📚', '📜'][Math.floor(Math.random() * 3)];
+                this.fontSize = Math.random() * 10 + 10;
             }
 
             update(mouseX, mouseY) {
                 this.x += this.vx;
                 this.y += this.vy;
 
-
                 if (this.x < 0 || this.x > width) this.vx *= -1;
                 if (this.y < 0 || this.y > height) this.vy *= -1;
-
 
                 if (mouseX && mouseY) {
                     const dx = mouseX - this.x;
@@ -54,10 +55,16 @@ const NeuralBackground = () => {
             }
 
             draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(243, 156, 18, 0.3)';
-                ctx.fill();
+                if (this.type === 'book') {
+                    ctx.font = `${this.fontSize}px serif`;
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.6)'; // Higher opacity for icons
+                    ctx.fillText(this.icon, this.x, this.y);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(243, 156, 18, 0.3)';
+                    ctx.fill();
+                }
             }
         }
 

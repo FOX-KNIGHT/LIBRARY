@@ -2,11 +2,14 @@ import React from 'react';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
-export const Input = ({ label, error, className, id, ...props }) => {
+export const Input = ({ label, labelClassName, error, className, id, ...props }) => {
     return (
         <div className="w-full">
             {label && (
-                <label htmlFor={id} className="block text-sm font-medium text-slate-700 mb-1">
+                <label
+                    htmlFor={id}
+                    className={twMerge("block text-sm font-medium text-slate-700 mb-1", labelClassName)}
+                >
                     {label}
                 </label>
             )}

@@ -4,8 +4,9 @@ import { useAuth } from '../context/AuthContext';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { AlertCircle, ArrowRight } from 'lucide-react';
+import SpotlightBackground from '../components/SpotlightBackground';
+import Chatbot from '../components/Chatbot';
 import soaLogo from '../assets/soa_logo.png';
-import NeuralBackground from '../components/NeuralBackground';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -13,17 +14,8 @@ const Login = () => {
   const [role, setRole] = useState('student');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-
   const { login } = useAuth();
   const navigate = useNavigate();
-
-  const handleMouseMove = (e) => {
-    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - left) / width;
-    const y = (e.clientY - top) / height;
-    setMousePosition({ x, y });
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -42,40 +34,25 @@ const Login = () => {
 
   return (
     <div className="min-h-screen relative flex items-center justify-center overflow-hidden bg-[#0f2442]">
-      {/* Neural Background */}
-      <NeuralBackground />
+      <SpotlightBackground />
 
-      {/* Deep Space Gradients */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-radial from-[#16325C]/20 to-transparent opacity-50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0f2442] via-transparent to-[#0f2442]/50" />
       </div>
 
-      {/* Main Container with Spotlight Effect */}
       <div
-        className="relative z-10 w-full max-w-6xl mx-auto flex flex-col md:flex-row h-auto min-h-[600px] m-4 rounded-3xl overflow-hidden glass-card shadow-2xl border border-white/10 group"
-        onMouseMove={handleMouseMove}
-        style={{
-          '--mouse-x': mousePosition.x,
-          '--mouse-y': mousePosition.y
-        }}
+        className="relative z-10 w-full max-w-[90%] md:max-w-3xl lg:max-w-5xl mx-auto flex flex-col md:flex-row h-auto min-h-[auto] md:min-h-[550px] m-4 md:m-8 rounded-3xl overflow-hidden glass-card shadow-2xl border border-white/10 group transition-all duration-500"
       >
-        {/* Spotlight Overlay */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-          style={{
-            background: `radial-gradient(600px circle at calc(var(--mouse-x) * 100%) calc(var(--mouse-y) * 100%), rgba(255,255,255,0.06), transparent 40%)`
-          }}
-        />
 
-        {/* Left Side - Visual & Branding */}
-        <div className="w-full md:w-1/2 relative bg-gradient-to-br from-[#16325C]/90 to-[#0a1a30]/90 p-12 flex flex-col justify-between text-white overflow-hidden backdrop-blur-sm">
+        <div className="w-full md:w-1/2 relative bg-gradient-to-b md:bg-gradient-to-br from-[#16325C]/90 to-[#0a1a30]/90 p-8 md:p-12 flex flex-col justify-between text-white overflow-hidden backdrop-blur-sm transition-all duration-300">
 
           <div className="relative z-10">
-            <div className="flex items-center space-x-3 mb-8 perspective-1000">
+            <div className="flex items-center space-x-3 mb-6 md:mb-8 perspective-1000">
               <img
                 src={soaLogo}
                 alt="Siksha 'O' Anusandhan Logo"
-                className="h-24 w-auto drop-shadow-2xl animate-float"
+                className="h-16 md:h-24 w-auto drop-shadow-2xl animate-float transition-all duration-300"
                 style={{
                   transformStyle: 'preserve-3d',
                   transform: 'translateZ(20px)'
@@ -83,21 +60,21 @@ const Login = () => {
               />
             </div>
 
-            <h1 className="text-5xl font-extrabold leading-tight mb-4 tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-300">
+            <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-3 md:mb-4 tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-300 transition-all duration-300">
               SIKSHA 'O' ANUSANDHAN
             </h1>
-            <p className="text-xl font-medium text-[#F39C12] mb-6 flex items-center gap-2">
-              <span className="h-0.5 w-8 bg-[#F39C12]"></span>
+            <p className="text-lg md:text-xl font-medium text-[#F39C12] mb-4 md:mb-6 flex items-center gap-2">
+              <span className="h-0.5 w-6 md:w-8 bg-[#F39C12]"></span>
               Deemed to be University
             </p>
 
-            <p className="text-lg text-slate-300 max-w-md leading-relaxed">
+            <p className="text-base md:text-lg text-slate-300 max-w-md leading-relaxed hidden sm:block mt-6">
               Student Library Portal. <br />
               Access your academic resources seamlessy.
             </p>
           </div>
 
-          <div className="mt-12 relative z-10">
+          <div className="mt-8 md:mt-12 relative z-10 hidden sm:block">
             <div className="flex items-center gap-4">
               <div className="h-1 w-12 bg-[#F39C12] rounded-full animate-pulse"></div>
               <p className="text-sm font-medium text-slate-300">Institute of Technical Education and Research</p>
@@ -105,13 +82,12 @@ const Login = () => {
           </div>
         </div>
 
-        {/* Right Side - Login Form */}
-        <div className="w-full md:w-1/2 bg-white/5 backdrop-blur-2xl p-12 flex flex-col justify-center relative border-l border-white/5">
+        <div className="w-full md:w-1/2 bg-white/5 backdrop-blur-2xl p-8 md:p-12 flex flex-col justify-center relative border-t md:border-t-0 md:border-l border-white/5 transition-all duration-300">
           <div className="max-w-md mx-auto w-full relative z-20">
 
-            <div className="mb-10 text-center md:text-left">
-              <h2 className="text-3xl font-bold text-white mb-2">Student Portal</h2>
-              <p className="text-slate-400">Sign in with your credentials</p>
+            <div className="mb-8 md:mb-10 text-center md:text-left">
+              <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">Student Portal</h2>
+              <p className="text-sm md:text-base text-slate-400">Sign in with your credentials</p>
             </div>
 
             <form className="space-y-6" onSubmit={handleSubmit}>
@@ -123,7 +99,6 @@ const Login = () => {
                 </div>
               )}
 
-              {/* Custom Role Selector with Glow */}
               <div className="bg-slate-900/50 p-1 rounded-xl flex relative mb-6 border border-white/5">
                 <div className="w-1/2 absolute top-1 bottom-1 bg-[#16325C] shadow-lg shadow-blue-500/20 rounded-lg transition-all duration-300 ease-in-out"
                   style={{ left: role === 'student' ? '4px' : '50%' }} />
@@ -140,7 +115,7 @@ const Login = () => {
                   onClick={() => setRole('admin')}
                   className={`flex-1 relative z-10 py-2.5 text-sm font-medium text-center rounded-lg transition-colors duration-300 ${role === 'admin' ? 'text-white' : 'text-slate-400 hover:text-white'}`}
                 >
-                  Librarian
+                  Officials
                 </button>
               </div>
 
@@ -151,13 +126,13 @@ const Login = () => {
                     <Input
                       id="email"
                       type="email"
-                      label="Email Address"
+                      label={role === 'student' ? 'Registration Number' : 'Email'}
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="regd_no@soa.ac.in"
-                      className="bg-slate-800 border-slate-600 text-white placeholder:text-slate-400 focus:bg-slate-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200 h-12 shadow-sm"
-                      labelClassName="text-slate-300"
+                      placeholder={role === 'student' ? '12E456A89' : 'librarian@soa.ac.in'}
+                      className="bg-slate-800/80 border-slate-500 text-white placeholder:text-slate-300 focus:bg-slate-700 focus:ring-2 focus:ring-[#F39C12] focus:border-transparent transition-all duration-200 h-12 shadow-sm"
+                      labelClassName="text-[#F39C12] font-semibold tracking-wide"
                     />
                   </div>
                 </div>
@@ -173,8 +148,8 @@ const Login = () => {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="bg-slate-800 border-slate-600 text-white placeholder:text-slate-400 focus:bg-slate-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200 h-12 shadow-sm"
-                      labelClassName="text-slate-300"
+                      className="bg-slate-800/80 border-slate-500 text-white placeholder:text-slate-300 focus:bg-slate-700 focus:ring-2 focus:ring-[#F39C12] focus:border-transparent transition-all duration-200 h-12 shadow-sm"
+                      labelClassName="text-[#F39C12] font-semibold tracking-wide"
                     />
                   </div>
                   <div className="flex justify-end mt-2">
@@ -190,7 +165,6 @@ const Login = () => {
                 className="w-full bg-gradient-to-r from-[#16325C] to-[#2c5282] hover:from-[#2c5282] hover:to-[#16325C] text-white h-12 rounded-xl text-base font-semibold shadow-lg shadow-blue-900/40 hover:shadow-blue-900/60 hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-2 group relative overflow-hidden"
                 disabled={loading}
               >
-                {/* Shine Effect */}
                 <div className="absolute inset-0 -translate-x-full group-hover:animate-shine bg-gradient-to-r from-transparent via-white/20 to-transparent z-10" />
 
                 {loading ? (
@@ -213,6 +187,7 @@ const Login = () => {
           </div>
         </div>
       </div>
+      <Chatbot />
     </div>
   );
 };

@@ -4,7 +4,8 @@ const path = require('path')
 const port = 3000
 const app = express()
 app.use(express.static(__dirname))
-app.use(express.urlencoded({ extened: true }))
+app.use(express.urlencoded({ extended: true }))
+app.use(express.json())
 
 mongoose.connect('mongodb://127.0.0.1:27017/students')
 const db = mongoose.connection
@@ -30,6 +31,7 @@ app.post('/post', async (req, res) => {
     console.log(user)
     res.redirect('dashboard.html')
 })
+
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../Frontend/index.html'));
 });
